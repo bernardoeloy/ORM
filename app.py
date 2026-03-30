@@ -4,8 +4,8 @@ from flask_sqlalchemy import SQLAlchemy
 app = Flask(__name__)
 
 # Configuração do banco de dados via SQLAlchemy
-# Antes: sqlite3.connect('biblioteca_jogos.db') era chamado manualmente em cada operação
-# Agora: a conexão é gerenciada automaticamente pelo SQLAlchemy
+# Antes o sqlite3.connect('biblioteca_jogos.db') era chamado manualmente em cada operação
+# Agora a conexão é gerenciada automaticamente pelo SQLAlchemy
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///biblioteca_jogos.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False  # Desativa avisos desnecessários
 
@@ -13,11 +13,8 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False  # Desativa avisos desneces
 db = SQLAlchemy(app)
 
 
-# ---------------------------------------------------------------
-# MODEL — Antes não existia uma representação da tabela em Python
-# Agora a tabela 'jogos' é representada como uma classe (Model)
+# MODEL — Antes não existia uma representação da tabela em Python, agora a tabela 'jogos' é representada como uma classe (Model)
 # Cada atributo da classe corresponde a uma coluna no banco
-# ---------------------------------------------------------------
 class Jogo(db.Model):
     __tablename__ = 'jogos'
 
@@ -38,20 +35,16 @@ class Jogo(db.Model):
         }
 
 
-# ---------------------------------------------------------------
-# Antes: as tabelas eram criadas manualmente pelo criar_banco.py
-# Agora: o SQLAlchemy cria automaticamente as tabelas ao iniciar
-# ---------------------------------------------------------------
+# Antes as tabelas eram criadas manualmente pelo criar_banco.py
+# Agora o SQLAlchemy cria automaticamente as tabelas ao iniciar
 with app.app_context():
     db.create_all()
 
 
-# ---------------------------------------------------------------
 # ROTAS — A lógica das rotas permanece a mesma
 # Diferença: saímos das queries SQL brutas para o ORM do SQLAlchemy
 # Ex: antes "SELECT * FROM jogos WHERE id = ?" 
 #     agora  db.session.get(Jogo, id)
-# ---------------------------------------------------------------
 
 @app.route('/jogos', methods=['GET'])
 @app.route('/jogos/<int:id>', methods=['GET'])
